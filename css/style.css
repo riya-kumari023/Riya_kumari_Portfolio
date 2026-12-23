@@ -1621,6 +1621,18 @@ svg.i-fill { fill: currentColor; stroke: none; }
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
 }
+/* soft fade behind the capsule, so content scrolling under it never shows beside it */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -28px 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 45%, color-mix(in srgb, var(--bg) 70%, transparent) 75%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.nav.is-scrolled::before { opacity: 1; }
 .nav.is-scrolled .logo { font-size: 1.15rem; }
 .nav.is-scrolled .logo__bolt { width: 26px; height: 26px; padding: 5px; }
 .nav.is-scrolled .icon-btn { width: 36px; height: 36px; border-radius: 50%; }
@@ -1830,9 +1842,16 @@ svg.i-fill { fill: currentColor; stroke: none; }
       animation-timeline: scroll(root);
       animation-range: 0px 85vh;
     }
+    /* the tech strip fades out before it reaches the menu */
+    .hero .marquee {
+      animation: fade-away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 25vh 75vh;
+    }
   }
 }
 @keyframes hero-drift { to { opacity: 0.2; transform: translateY(-80px) scale(0.97); } }
+@keyframes fade-away { to { opacity: 0; } }
 
 /* ---------- Project pop-up ---------- */
 html.modal-open { overflow: hidden; }
