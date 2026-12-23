@@ -90,8 +90,8 @@
           </p>
 
           <div class="hero__cta reveal">
-            <a href="#projects" class="btn btn--primary">
-              View Projects
+            <a href="#experience" class="btn btn--primary">
+              See My Work
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a href="#contact" class="btn btn--ghost">Contact Me</a>
@@ -104,7 +104,7 @@
           <ul class="hero__stats reveal" aria-label="Highlights">
             <li><strong data-count="9.47" data-decimals="2">9.47</strong><span>CGPA / 10</span></li>
             <li><strong data-count="3">3</strong><span>Roles</span></li>
-            <li><strong data-count="7">7</strong><span>Projects</span></li>
+            <li><strong data-count="7">7</strong><span>Industry Projects</span></li>
             <li><strong data-count="5">5</strong><span>Certifications</span></li>
           </ul>
         </div>
@@ -251,22 +251,153 @@
               <ul class="tl-item__points">
                 <li>Develop AI/ML and real-time intelligent systems that integrate IoT devices, edge computing, sensor telemetry, backend services and ML pipelines for atmospheric intelligence and automated decision support.</li>
                 <li>Design end-to-end IoT data pipelines connecting EFM sensors, environmental sensors, Raspberry Pi and embedded edge devices to central servers for continuous telemetry ingestion, processing, monitoring and analysis.</li>
-                <li>Develop a <strong>Lightning Detection and Monitoring System (LDMS)</strong> that combines electric-field measurements with temperature, humidity, pressure, rainfall, wind, solar radiation and air-quality data for real-time monitoring and risk assessment.</li>
-                <li>Develop lightning detection and nowcasting using MOSDAC datasets, geospatial analytics, time-series forecasting, ConvLSTM and XGBoost.</li>
+                <li>Work on high-precision time synchronisation for distributed sensors: timestamp alignment, clock-offset handling, sequence numbers and correlating measurements from geographically distributed nodes.</li>
+                <li>Develop and integrate backend AI services with Python, FastAPI, REST APIs, Docker, Linux and Git, connecting ML inference pipelines to real-time IoT and server applications.</li>
               </ul>
               <details class="tl-item__more">
-                <summary class="mono">+ 7 more contributions</summary>
+                <summary class="mono">+ 3 more contributions</summary>
                 <ul class="tl-item__points">
                   <li>Work on MQTT-based device-to-server communication: telemetry ingestion, message validation, deduplication, sequence tracking, timestamp handling and reliable processing workflows.</li>
                   <li>Design central processing for multi-sensor data fusion, risk scoring, decision engines, alert generation and monitoring dashboards, linked to warning mechanisms such as sirens and notifications.</li>
-                  <li>Work on high-precision time synchronisation for distributed sensors: timestamp alignment, clock-offset handling, sequence numbers and correlating measurements from geographically distributed nodes.</li>
-                  <li>Develop and integrate backend AI services with Python, FastAPI, REST APIs, Docker, Linux and Git, connecting ML inference pipelines to real-time IoT and server applications.</li>
                   <li>Build and test edge-to-server telemetry workflows on Raspberry Pi and embedded systems, with a focus on private-network communication, continuous data availability, fault handling and reliable transmission.</li>
-                  <li>Develop AI-based signal processing (adaptive denoising, FFT analysis, spectral subtraction, SNR estimation and intelligent detection) for noisy, low-SNR environments.</li>
-                  <li>Develop offline AI applications using Whisper and Transformer models for speech-to-text, multilingual translation and downstream text analysis without external API dependency.</li>
                 </ul>
               </details>
               <ul class="chips chips--sm"><li>IoT</li><li>MQTT</li><li>Edge AI</li><li>Sensor Fusion</li><li>ConvLSTM</li><li>XGBoost</li><li>FastAPI</li><li>Docker</li></ul>
+
+              <p class="xp-projects__title mono">// projects at dhruva technologies · 6</p>
+              <div class="xp-projects">
+                <!-- DRISHTI -->
+                <article class="xp-project">
+                  <div class="project__top mono">
+                    <span class="project__cat">AI / ML · Satellite Data</span>
+                    <span class="project__year">2025</span>
+                  </div>
+                  <h4 class="xp-project__title">DRISHTI <span class="muted">· AI-Based Lightning Nowcasting System</span></h4>
+                  <p class="xp-project__desc">AI/ML lightning nowcasting that uses satellite-derived meteorological parameters from MOSDAC to identify and predict lightning-prone conditions.</p>
+                  <div class="metrics" aria-label="Recorded validation metrics">
+                    <div class="metric"><abbr title="Probability of Detection (higher is better)">POD</abbr><strong>0.9064</strong></div>
+                    <div class="metric"><abbr title="False Alarm Ratio (lower is better)">FAR</abbr><strong>0.0740</strong></div>
+                    <div class="metric"><abbr title="Critical Success Index (higher is better)">CSI</abbr><strong>0.8451</strong></div>
+                    <div class="metric"><abbr title="Brier Skill Score (higher is better)">BSS</abbr><strong>0.5746</strong></div>
+                    <div class="metric"><abbr title="Expected Calibration Error (lower is better)">ECE</abbr><strong>0.1193</strong></div>
+                  </div>
+                  <p class="project__caption mono">Recorded validation against historical lightning observations</p>
+                  <details class="project__more">
+                    <summary class="mono">Key contributions</summary>
+                    <ul>
+                      <li>Worked with satellite and meteorological datasets from MOSDAC.</li>
+                      <li>Performed data preprocessing and feature engineering on LST, SST, OLR, CTT, UTH and CAPE.</li>
+                      <li>Explored spatial clustering and meteorological feature relationships.</li>
+                      <li>Developed and evaluated machine-learning prediction workflows.</li>
+                      <li>Worked on validation using historical lightning observations, scored with POD, FAR, CSI, Brier Skill Score and ECE.</li>
+                    </ul>
+                  </details>
+                  <ul class="chips chips--sm"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Satellite Data</li><li>Geospatial Analytics</li></ul>
+                </article>
+
+                <!-- LDMS -->
+                <article class="xp-project">
+                  <div class="project__top mono">
+                    <span class="project__cat">IoT · Real-Time · Backend</span>
+                    <span class="project__year">2026</span>
+                  </div>
+                  <h4 class="xp-project__title">LDMS <span class="muted">· Lightning Detection &amp; Monitoring System</span></h4>
+                  <p class="xp-project__desc">A node-agnostic lightning detection and monitoring platform that brings different lightning sensors, alongside weather and air-quality readings, into one real-time system, from MQTT ingestion to alerts and sirens.</p>
+                  <details class="project__more">
+                    <summary class="mono">Key contributions</summary>
+                    <ul>
+                      <li>Worked on migrating the architecture from an EFM-specific implementation to a node-agnostic one.</li>
+                      <li>Developed a common MQTT message structure for integrating heterogeneous sensor data.</li>
+                      <li>Worked on sensor adapters and a Common Event Model that standardise incoming observations.</li>
+                      <li>Developed backend components using Python and FastAPI.</li>
+                      <li>Integrated real-time telemetry, WebSocket communication and event processing.</li>
+                      <li>Worked on alert generation and siren/PA integration.</li>
+                      <li>Worked with SQLite and PostgreSQL/TimescaleDB for data management.</li>
+                    </ul>
+                  </details>
+                  <ul class="chips chips--sm"><li>Python</li><li>FastAPI</li><li>MQTT</li><li>Mosquitto</li><li>WebSockets</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>TimescaleDB</li><li>SQLite</li></ul>
+                </article>
+
+                <!-- Chakra-Drishti -->
+                <article class="xp-project">
+                  <div class="project__top mono">
+                    <span class="project__cat">Vision · Sensor Fusion · Edge AI</span>
+                    <span class="project__year">2026</span>
+                  </div>
+                  <h4 class="xp-project__title">Chakra-Drishti <span class="muted">· Offline Multi-Sensor Fusion Platform</span></h4>
+                  <p class="xp-project__desc">An offline-capable perception and sensor-fusion platform that processes visual and other sensor observations where internet connectivity is limited or unavailable.</p>
+                  <p class="project__badge mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>127 / 127 pytest tests passed</p>
+                  <details class="project__more">
+                    <summary class="mono">Key contributions</summary>
+                    <ul>
+                      <li>Worked on integrating YOLO-based object detection using ONNX Runtime.</li>
+                      <li>Implemented multi-object tracking workflows using ByteTrack.</li>
+                      <li>Worked on offline inference and observation processing.</li>
+                      <li>Developed and tested components for sensor observation integration.</li>
+                      <li>Worked on situational-awareness dashboard functionality.</li>
+                      <li>Validated the implementation through automated testing.</li>
+                    </ul>
+                  </details>
+                  <ul class="chips chips--sm"><li>Python</li><li>YOLO</li><li>ONNX Runtime</li><li>ByteTrack</li><li>pytest</li></ul>
+                </article>
+
+                <!-- Drone V2.0 -->
+                <article class="xp-project">
+                  <div class="project__top mono">
+                    <span class="project__cat">Sensor Integration · Data Eng.</span>
+                    <span class="project__year">2026</span>
+                  </div>
+                  <h4 class="xp-project__title">Drone V2.0 <span class="muted">· Multi-Sensor Data Acquisition &amp; Integration</span></h4>
+                  <p class="xp-project__desc">A modular multi-sensor data acquisition and integration framework for a drone detection platform, turning radar, EO, thermal, RF and acoustic outputs into one standard observation format.</p>
+                  <p class="project__note mono"><span aria-hidden="true">●</span>Software pipeline tested with simulated sensor inputs; physical hardware validation is separate.</p>
+                  <details class="project__more">
+                    <summary class="mono">Key contributions</summary>
+                    <ul>
+                      <li>Developed a modular sensor data acquisition architecture.</li>
+                      <li>Worked on drivers and interfaces for radar, EO, thermal, RF and acoustic sensors.</li>
+                      <li>Developed a centralised data collector for sensor communication and data handling.</li>
+                      <li>Implemented timestamp management, sequence numbering, buffering and reconnection handling.</li>
+                      <li>Worked on converting heterogeneous sensor outputs into a standard Common Observation JSON structure.</li>
+                      <li>Developed feature extraction and sensor-specific adapter components.</li>
+                      <li>Implemented raw-data, observation and system logging with checksum-based traceability.</li>
+                      <li>Worked on simulated sensor integration and end-to-end pipeline testing.</li>
+                    </ul>
+                  </details>
+                  <ul class="chips chips--sm"><li>Python</li><li>JSON</li><li>Sensor Drivers</li><li>FastAPI</li><li>Data Validation</li><li>Logging</li></ul>
+                </article>
+
+                <!-- SENSING -->
+                <article class="xp-project">
+                  <div class="project__top mono">
+                    <span class="project__cat">Signal Processing · ML</span>
+                    <span class="project__year">2026</span>
+                  </div>
+                  <h4 class="xp-project__title">SENSING <span class="muted">· AI-Based Noisy Signal Detection</span></h4>
+                  <p class="xp-project__desc">Signal processing and machine learning for identifying relevant signals in noisy, low-SNR environments, using adaptive denoising, FFT analysis, spectral subtraction and SNR estimation.</p>
+                  <details class="project__more">
+                    <summary class="mono">Project focus</summary>
+                    <ul>
+                      <li>Signal preprocessing and noise handling.</li>
+                      <li>Analysis of signal characteristics.</li>
+                      <li>Frequency-domain (FFT) analysis.</li>
+                      <li>Signal quality and noise evaluation.</li>
+                      <li>Machine-learning-based signal detection workflows.</li>
+                    </ul>
+                  </details>
+                  <ul class="chips chips--sm"><li>Python</li><li>NumPy</li><li>SciPy</li><li>FFT</li><li>Spectral Subtraction</li><li>SNR Estimation</li></ul>
+                </article>
+
+                <!-- Offline speech -->
+                <article class="xp-project">
+                  <div class="project__top mono">
+                    <span class="project__cat">Speech · NLP · Offline</span>
+                    <span class="project__year">2026</span>
+                  </div>
+                  <h4 class="xp-project__title">Offline Speech Processing <span class="muted">· Multilingual Translation System</span></h4>
+                  <p class="xp-project__desc">An offline AI pipeline using Whisper and Transformer models for speech-to-text, multilingual translation and downstream text analysis, with no external API dependency.</p>
+                  <ul class="chips chips--sm"><li>Whisper</li><li>Transformers</li><li>Speech-to-Text</li><li>Translation</li></ul>
+                </article>
+              </div>
             </div>
           </li>
 
@@ -284,6 +415,19 @@
                 <li>Collaborated with research staff on AI-driven cybersecurity applications; received the official DRDO Internship Certification.</li>
               </ul>
               <ul class="chips chips--sm"><li>Computer Vision</li><li>CNN</li><li>Deepfake Detection</li><li>Cybersecurity</li></ul>
+
+              <p class="xp-projects__title mono">// project at drdo</p>
+              <div class="xp-projects xp-projects--single">
+                <article class="xp-project">
+                  <div class="project__top mono">
+                    <span class="project__cat">Vision · Multimodal · Security</span>
+                    <span class="project__year">2025</span>
+                  </div>
+                  <h4 class="xp-project__title">Advanced Fake Content Detection System</h4>
+                  <p class="xp-project__desc">A multimodal fake-content detection framework combining an Xception CNN, OpenCV, Grad-CAM explanations, ONNX Runtime and NLP for multimedia authenticity verification.</p>
+                  <ul class="chips chips--sm"><li>Xception</li><li>OpenCV</li><li>Grad-CAM</li><li>ONNX Runtime</li><li>NLP</li></ul>
+                </article>
+              </div>
             </div>
           </li>
 
@@ -312,163 +456,53 @@
         <header class="sec-head reveal">
           <span class="sec-head__idx mono">[04]</span>
           <span class="sec-head__label mono">projects</span>
-          <h2 class="sec-head__title">Selected <span class="hl">work</span></h2>
+          <h2 class="sec-head__title">Personal <span class="hl">projects</span></h2>
         </header>
 
-        <div class="filters reveal" role="group" aria-label="Filter projects">
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter" type="button" data-filter="ml" aria-pressed="false">AI / ML</button>
-          <button class="filter" type="button" data-filter="iot" aria-pressed="false">IoT &amp; Real-Time</button>
-          <button class="filter" type="button" data-filter="fusion" aria-pressed="false">Sensor Fusion</button>
-          <button class="filter" type="button" data-filter="signal" aria-pressed="false">Signal &amp; Speech</button>
-          <button class="filter" type="button" data-filter="vision" aria-pressed="false">Computer Vision</button>
+        <div class="projects-soon reveal">
+          <p class="status-pill mono"><span class="status-pill__dot"></span>building &amp; deploying</p>
+          <h3>My own projects are on the way</h3>
+          <p>
+            I'm building and hosting personal projects right now. They'll appear here with live demos and source code.
+            Until then, the work I've done in industry is listed under <a href="#experience">Experience</a>.
+          </p>
+          <div class="projects-soon__cta">
+            <a href="#experience" class="btn btn--ghost">See industry work</a>
+            <a href="https://github.com/riya-kumari023" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
         </div>
 
+        <!--
+          ADDING PERSONAL PROJECTS
+          1. Delete the "projects-soon" block above.
+          2. Copy the <article> template below into the grid, once per project, and un-comment it.
+             Use project--featured on up to two cards to make them wider.
+          3. data-cats holds filter tags (ml, iot, fusion, signal, vision). To show filter buttons, add:
+             <div class="filters" role="group" aria-label="Filter projects">
+               <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+               <button class="filter" type="button" data-filter="ml" aria-pressed="false">AI / ML</button>
+             </div>
+        -->
         <div class="projects" id="projectGrid">
-          <!-- DRISHTI -->
-          <article class="project project--featured reveal" data-cats="ml">
+          <!--
+          <article class="project reveal" data-cats="ml">
             <div class="project__top mono">
-              <span class="project__cat">AI / ML · Satellite Data Analytics</span>
-              <span class="project__year">2025</span>
+              <span class="project__cat">Category · Category</span>
+              <span class="project__year">2027</span>
             </div>
-            <h3>DRISHTI <span class="muted">· AI-Based Lightning Nowcasting System</span></h3>
-            <p>An AI/ML lightning-nowcasting initiative that uses satellite-derived meteorological parameters from MOSDAC to identify and predict lightning-prone conditions.</p>
-            <div class="metrics" aria-label="Recorded validation metrics">
-              <div class="metric"><abbr title="Probability of Detection (higher is better)">POD</abbr><strong>0.9064</strong></div>
-              <div class="metric"><abbr title="False Alarm Ratio (lower is better)">FAR</abbr><strong>0.0740</strong></div>
-              <div class="metric"><abbr title="Critical Success Index (higher is better)">CSI</abbr><strong>0.8451</strong></div>
-              <div class="metric"><abbr title="Brier Skill Score (higher is better)">BSS</abbr><strong>0.5746</strong></div>
-              <div class="metric"><abbr title="Expected Calibration Error (lower is better)">ECE</abbr><strong>0.1193</strong></div>
+            <h3>Project name</h3>
+            <p>One or two sentences: what it does and what you built.</p>
+            <ul class="chips chips--sm"><li>Python</li><li>FastAPI</li></ul>
+            <div class="project__links">
+              <a href="https://riya-kumari023.github.io/your-project/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+              <a href="https://github.com/riya-kumari023/your-project" target="_blank" rel="noopener noreferrer">Code ↗</a>
             </div>
-            <p class="project__caption mono">Recorded validation against historical lightning observations</p>
-            <details class="project__more">
-              <summary class="mono">Key contributions</summary>
-              <ul>
-                <li>Worked with satellite and meteorological datasets from MOSDAC.</li>
-                <li>Performed data preprocessing and feature engineering on LST, SST, OLR, CTT, UTH and CAPE.</li>
-                <li>Explored spatial clustering and meteorological feature relationships.</li>
-                <li>Developed and evaluated machine-learning prediction workflows.</li>
-                <li>Worked on validation using historical lightning observations, scored with POD, FAR, CSI, Brier Skill Score and ECE.</li>
-              </ul>
-            </details>
-            <ul class="chips chips--sm"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Satellite Data</li><li>Geospatial Analytics</li></ul>
           </article>
-
-          <!-- LDMS -->
-          <article class="project project--featured reveal" data-cats="iot">
-            <div class="project__top mono">
-              <span class="project__cat">IoT · Real-Time Systems · Backend</span>
-              <span class="project__year">2026</span>
-            </div>
-            <h3>Lightning Detection &amp; Monitoring System <span class="muted">(LDMS)</span></h3>
-            <p>A node-agnostic lightning detection and monitoring architecture that brings multiple types of lightning-related sensors into one unified, real-time monitoring platform, from MQTT ingestion to alerts and sirens.</p>
-            <details class="project__more">
-              <summary class="mono">Key contributions</summary>
-              <ul>
-                <li>Worked on migrating the architecture from an EFM-specific implementation to a node-agnostic one.</li>
-                <li>Developed a common MQTT message structure for integrating heterogeneous sensor data.</li>
-                <li>Worked on sensor adapters and a Common Event Model that standardise incoming observations.</li>
-                <li>Developed backend components using Python and FastAPI.</li>
-                <li>Integrated real-time telemetry, WebSocket communication and event processing.</li>
-                <li>Worked on alert generation and siren/PA integration.</li>
-                <li>Worked with SQLite and PostgreSQL/TimescaleDB for data management.</li>
-              </ul>
-            </details>
-            <ul class="chips chips--sm"><li>Python</li><li>FastAPI</li><li>MQTT</li><li>Mosquitto</li><li>WebSockets</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>TimescaleDB</li><li>SQLite</li></ul>
-          </article>
-
-          <!-- Chakra-Drishti -->
-          <article class="project reveal" data-cats="vision fusion ml">
-            <div class="project__top mono">
-              <span class="project__cat">Vision · Sensor Fusion · Edge AI</span>
-              <span class="project__year">2026</span>
-            </div>
-            <h3>Chakra-Drishti <span class="muted">· Offline Multi-Sensor Fusion Platform</span></h3>
-            <p>An offline-capable perception and sensor-fusion platform that processes visual and other sensor observations where internet connectivity is limited or unavailable.</p>
-            <p class="project__badge mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>127 / 127 pytest tests passed</p>
-            <details class="project__more">
-              <summary class="mono">Key contributions</summary>
-              <ul>
-                <li>Worked on integrating YOLO-based object detection using ONNX Runtime.</li>
-                <li>Implemented multi-object tracking workflows using ByteTrack.</li>
-                <li>Worked on offline inference and observation processing.</li>
-                <li>Developed and tested components for sensor observation integration.</li>
-                <li>Worked on situational-awareness dashboard functionality.</li>
-                <li>Validated the implementation through automated testing.</li>
-              </ul>
-            </details>
-            <ul class="chips chips--sm"><li>Python</li><li>YOLO</li><li>ONNX Runtime</li><li>ByteTrack</li><li>pytest</li></ul>
-          </article>
-
-          <!-- Drone V2.0 -->
-          <article class="project reveal" data-cats="fusion iot">
-            <div class="project__top mono">
-              <span class="project__cat">Sensor Integration · Data Engineering</span>
-              <span class="project__year">2026</span>
-            </div>
-            <h3>Drone V2.0 <span class="muted">· Multi-Sensor Data Acquisition &amp; Integration Platform</span></h3>
-            <p>A modular multi-sensor data acquisition and integration framework for a drone detection platform, turning radar, EO, thermal, RF and acoustic outputs into one standard observation format.</p>
-            <p class="project__note mono"><span aria-hidden="true">●</span>Software pipeline tested with simulated sensor inputs; physical hardware validation is separate.</p>
-            <details class="project__more">
-              <summary class="mono">Key contributions</summary>
-              <ul>
-                <li>Developed a modular sensor data acquisition architecture.</li>
-                <li>Worked on drivers and interfaces for radar, EO, thermal, RF and acoustic sensors.</li>
-                <li>Developed a centralised data collector for sensor communication and data handling.</li>
-                <li>Implemented timestamp management, sequence numbering, buffering and reconnection handling.</li>
-                <li>Worked on converting heterogeneous sensor outputs into a standard Common Observation JSON structure.</li>
-                <li>Developed feature extraction and sensor-specific adapter components.</li>
-                <li>Implemented raw-data, observation and system logging with checksum-based traceability.</li>
-                <li>Worked on simulated sensor integration and end-to-end pipeline testing.</li>
-              </ul>
-            </details>
-            <ul class="chips chips--sm"><li>Python</li><li>JSON</li><li>Sensor Drivers</li><li>FastAPI</li><li>Data Validation</li><li>Logging</li></ul>
-          </article>
-
-          <!-- SENSING -->
-          <article class="project reveal" data-cats="signal ml">
-            <div class="project__top mono">
-              <span class="project__cat">Signal Processing · ML</span>
-              <span class="project__year">2026</span>
-            </div>
-            <h3>SENSING <span class="muted">· AI-Based Noisy Signal Detection</span></h3>
-            <p>A signal-processing and machine-learning framework for identifying relevant signals in noisy, low-SNR environments, using adaptive denoising, FFT analysis, spectral subtraction and SNR estimation.</p>
-            <details class="project__more">
-              <summary class="mono">Project focus</summary>
-              <ul>
-                <li>Signal preprocessing and noise handling.</li>
-                <li>Analysis of signal characteristics.</li>
-                <li>Frequency-domain (FFT) analysis.</li>
-                <li>Signal quality and noise evaluation.</li>
-                <li>Machine-learning-based signal detection workflows.</li>
-              </ul>
-            </details>
-            <ul class="chips chips--sm"><li>Python</li><li>NumPy</li><li>SciPy</li><li>FFT</li><li>Spectral Subtraction</li><li>SNR Estimation</li></ul>
-          </article>
-
-          <!-- Offline speech -->
-          <article class="project project--half reveal" data-cats="ml signal">
-            <div class="project__top mono">
-              <span class="project__cat">Speech · NLP · Offline</span>
-              <span class="project__year">2026</span>
-            </div>
-            <h3>Offline Speech Processing &amp; Multilingual Translation System</h3>
-            <p>An offline AI pipeline using Whisper and Transformer models for speech-to-text, multilingual translation and text analysis, with no external API dependency.</p>
-            <ul class="chips chips--sm"><li>Whisper</li><li>Transformers</li><li>Speech-to-Text</li><li>Translation</li></ul>
-          </article>
-
-          <!-- Fake content -->
-          <article class="project project--half reveal" data-cats="ml vision">
-            <div class="project__top mono">
-              <span class="project__cat">Vision · Multimodal · Security</span>
-              <span class="project__year">2025</span>
-            </div>
-            <h3>Advanced Fake Content Detection System</h3>
-            <p>A multimodal fake-content detection framework combining an Xception CNN, OpenCV, Grad-CAM explanations, ONNX Runtime and NLP for multimedia authenticity verification.</p>
-            <ul class="chips chips--sm"><li>Xception</li><li>OpenCV</li><li>Grad-CAM</li><li>ONNX Runtime</li><li>NLP</li></ul>
-          </article>
+          -->
         </div>
-        <p class="projects__empty mono" id="projectsEmpty" hidden>No projects in this category yet.</p>
       </div>
     </section>
 

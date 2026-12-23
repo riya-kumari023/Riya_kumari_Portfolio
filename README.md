@@ -35,3 +35,10 @@ python3 -m http.server 8000
 Everything is in `index.html`, one section per block (`#about`, `#skills`, `#experience`,
 `#projects`, `#education`, `#contact`). To update the resume, replace
 `assets/Riya_Kumari_Resume.pdf` with a file of the same name.
+
+### Adding a personal project
+
+The `#projects` section shows a "coming soon" panel. To add projects, delete the
+`projects-soon` block in `index.html` and copy the commented `<article>` template
+inside `#projectGrid` (it has slots for a live demo and a code link). Company work
+lives under each job in `#experience`.
