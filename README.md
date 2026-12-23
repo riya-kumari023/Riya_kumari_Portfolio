@@ -6,12 +6,12 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
 
 ## Features
 
-- Multi-page layout in one file: Home, About, Skills, Experience, Projects, Education and
-  Contact each open as their own page (`#about`, `#skills`, …) with a direction-aware
-  slide/fade transition. Navigate with the top menu, the side dots, the Previous / Next links
-  at the bottom of each page, or the ← / → keys. Browser back/forward and shared links work.
-- Experience in tabs: one tab per company, each with Overview / Projects; project cards
-  open a details pop-up with metrics and key contributions
+- One smooth page: the top bar turns into a floating glass capsule when you scroll, and a
+  gradient pill glides to the menu link of the section you're reading
+- Section headings rise in word by word; cards fade up as they come into view; the hero
+  drifts away softly as you scroll (browsers with scroll-driven animations)
+- Experience timeline whose line fills as you scroll; each job lists its projects as short
+  cards (a swipeable row on phones) that open a details pop-up with metrics and key contributions
 - Dark and light theme (follows the system setting, remembers the visitor's choice)
 - Indigo → purple → pink gradient theme with Poppins, Inter and JetBrains Mono
 - Interactive particle-network hero, animated gradient name and rotating typed roles
@@ -28,7 +28,7 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
 index.html                  page content
 css/style.css               all styles (theme tokens at the top)
 css/fonts.css               self-hosted font faces
-js/main.js                  page router, tabs, pop-up, interactions and canvas animation
+js/main.js                  scroll effects, nav pill, pop-up, interactions and canvas animation
 assets/favicon.svg          tab icon
 assets/Riya_Kumari_Resume.pdf
 ```
@@ -42,11 +42,11 @@ python3 -m http.server 8000
 
 ## Updating content
 
-Everything is in `index.html`, one `<section class="page">` per page (`#hero`, `#about`,
-`#skills`, `#experience`, `#projects`, `#education`, `#contact`). A new page needs the
-`page` class and an `id`; the menu link, side dots and Previous / Next links are built from
-the page order. Each project card under Experience is an `<article class="xp-project">`; the
-card shows a short version and the pop-up shows the whole card. To update the resume, replace
+Everything is in `index.html`, one `<section>` per block (`#hero`, `#about`, `#skills`,
+`#experience`, `#projects`, `#education`, `#contact`). Each job under Experience is an
+`<li class="role">` in the `.journey` list; its projects are `<article class="xp-project">`
+cards inside `.xp-projects--compact`. A card shows a short version and the pop-up shows
+the whole card. To update the resume, replace
 `assets/Riya_Kumari_Resume.pdf` with a file of the same name.
 
 ### Adding a personal project
