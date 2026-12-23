@@ -140,7 +140,7 @@
     [['c-com', '# connected · qos 1 · waiting for message…']],
     [['c-pun', '{']],
     [['', '  '], ['c-key', '"name"'], ['c-pun', ': '], ['c-str', '"Riya Kumari"'], ['c-pun', ',']],
-    [['', '  '], ['c-key', '"role"'], ['c-pun', ': '], ['c-str', '"AI Systems Engineer"'], ['c-pun', ',']],
+    [['', '  '], ['c-key', '"role"'], ['c-pun', ': '], ['c-str', '"AI/ML System Engineer"'], ['c-pun', ',']],
     [['', '  '], ['c-key', '"org"'], ['c-pun', ': '], ['c-str', '"Dhruva Technologies"'], ['c-pun', ',']],
     [['', '  '], ['c-key', '"base"'], ['c-pun', ': '], ['c-str', '"New Delhi, IN"'], ['c-pun', ',']],
     [['', '  '], ['c-key', '"focus"'], ['c-pun', ': [']],
