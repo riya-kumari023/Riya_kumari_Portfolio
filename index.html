@@ -59,9 +59,9 @@
   <!-- ============================ NAV ============================ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="#hero" class="logo" aria-label="Riya Kumari — home">
+      <a href="#hero" class="logo">
         <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-        <span>RK<em>.</em></span>
+        <span>RK<em>.</em></span><span class="sr-only"> Riya Kumari, home</span>
       </a>
 
       <nav class="nav__links" id="navLinks" aria-label="Primary">
@@ -87,7 +87,7 @@
 
   <main id="main">
     <!-- ============================ HERO ============================ -->
-    <section class="hero" id="hero">
+    <section class="hero page" id="hero">
       <canvas id="meshCanvas" class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__glow" aria-hidden="true"></div>
 
@@ -158,9 +158,9 @@
     </section>
 
     <!-- ============================ ABOUT ============================ -->
-    <section class="section" id="about">
+    <section class="section page" id="about">
       <div class="container">
-        <header class="sec-head reveal">
+        <header class="sec-head reveal" data-num="01">
           <span class="sec-head__idx mono">[01]</span>
           <span class="sec-head__label mono">about</span>
           <h2 class="sec-head__title">From sensor signals to <span class="hl">smart decisions</span></h2>
@@ -220,9 +220,9 @@
     </section>
 
     <!-- ============================ SKILLS ============================ -->
-    <section class="section section--alt" id="skills">
+    <section class="section page" id="skills">
       <div class="container">
-        <header class="sec-head reveal">
+        <header class="sec-head reveal" data-num="02">
           <span class="sec-head__idx mono">[02]</span>
           <span class="sec-head__label mono">skills</span>
           <h2 class="sec-head__title">The <span class="hl">toolkit</span></h2>
@@ -262,24 +262,40 @@
     </section>
 
     <!-- ============================ EXPERIENCE ============================ -->
-    <section class="section" id="experience">
+    <section class="section page" id="experience">
       <div class="container">
-        <header class="sec-head reveal">
+        <header class="sec-head reveal" data-num="03">
           <span class="sec-head__idx mono">[03]</span>
           <span class="sec-head__label mono">experience</span>
           <h2 class="sec-head__title">Where I've <span class="hl">built</span></h2>
         </header>
 
-        <ol class="timeline">
-          <li class="tl-item reveal">
-            <div class="tl-item__meta mono">
-              <span class="tl-item__date">Sep 2025 – Present</span>
-              <span class="tl-item__place">New Delhi</span>
-              <span class="tag tag--live">current</span>
+        <div class="xp reveal">
+          <div class="xp__tabs" role="tablist" aria-label="Workplaces">
+            <button class="xp__tab" type="button" role="tab" id="tab-dhruva" aria-controls="panel-dhruva" aria-selected="true">
+              <span class="xp__tab-name">Dhruva Technologies</span>
+              <span class="xp__tab-meta mono">2025 – now · 6 projects</span>
+            </button>
+            <button class="xp__tab" type="button" role="tab" id="tab-drdo" aria-controls="panel-drdo" aria-selected="false">
+              <span class="xp__tab-name">DRDO</span>
+              <span class="xp__tab-meta mono">2025 · internship</span>
+            </button>
+            <button class="xp__tab" type="button" role="tab" id="tab-cuj" aria-controls="panel-cuj" aria-selected="false">
+              <span class="xp__tab-name">Central University of Jammu</span>
+              <span class="xp__tab-meta mono">2024 · internship</span>
+            </button>
+          </div>
+
+          <section class="xp__panel" role="tabpanel" id="panel-dhruva" aria-labelledby="tab-dhruva">
+            <header class="xp__head">
+              <h3>AI/ML System Engineer <span class="xp__org">@ Dhruva Technologies Pvt. Ltd.</span></h3>
+              <p class="xp__meta mono">Sep 2025 – Present <span>·</span> New Delhi <span class="tag tag--live">current</span></p>
+            </header>
+            <div class="seg" role="tablist" aria-label="Dhruva Technologies details">
+              <button class="seg__btn" type="button" role="tab" id="seg-dhruva-ov" aria-controls="sub-dhruva-ov" aria-selected="true">Overview</button>
+              <button class="seg__btn" type="button" role="tab" id="seg-dhruva-pr" aria-controls="sub-dhruva-pr" aria-selected="false">Projects <span class="seg__count">6</span></button>
             </div>
-            <div class="tl-item__card">
-              <h3>AI/ML System Engineer</h3>
-              <p class="tl-item__org">Dhruva Technologies Pvt. Ltd.</p>
+            <div class="seg__panel" role="tabpanel" id="sub-dhruva-ov" aria-labelledby="seg-dhruva-ov">
               <ul class="tl-item__points">
                 <li>Develop AI/ML and real-time intelligent systems that integrate IoT devices, edge computing, sensor telemetry, backend services and ML pipelines for atmospheric intelligence and automated decision support.</li>
                 <li>Design end-to-end IoT data pipelines connecting EFM sensors, environmental sensors, Raspberry Pi and embedded edge devices to central servers for continuous telemetry ingestion, processing, monitoring and analysis.</li>
@@ -295,13 +311,9 @@
                 </ul>
               </details>
               <ul class="chips chips--sm"><li>IoT</li><li>MQTT</li><li>Edge AI</li><li>Sensor Fusion</li><li>ConvLSTM</li><li>XGBoost</li><li>FastAPI</li><li>Docker</li></ul>
-
-              <div class="xp-projects__head">
-                <p class="xp-projects__title mono">// projects at dhruva technologies<span class="xp-count"> · 6</span></p>
-                <button class="xp-toggle mono" type="button" aria-expanded="false" aria-controls="xpDhruva">Show 6 projects</button>
-              </div>
-              <div class="xp-projects xp-projects--collapsible" id="xpDhruva">
-                <!-- DRISHTI -->
+            </div>
+            <div class="seg__panel" role="tabpanel" id="sub-dhruva-pr" aria-labelledby="seg-dhruva-pr">
+              <div class="xp-projects">
                 <article class="xp-project">
                   <div class="project__top mono">
                     <span class="project__cat">AI / ML · Satellite Data</span>
@@ -329,8 +341,6 @@
                   </details>
                   <ul class="chips chips--sm"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Satellite Data</li><li>Geospatial Analytics</li></ul>
                 </article>
-
-                <!-- LDMS -->
                 <article class="xp-project">
                   <div class="project__top mono">
                     <span class="project__cat">IoT · Real-Time · Backend</span>
@@ -352,8 +362,6 @@
                   </details>
                   <ul class="chips chips--sm"><li>Python</li><li>FastAPI</li><li>MQTT</li><li>Mosquitto</li><li>WebSockets</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>TimescaleDB</li><li>SQLite</li></ul>
                 </article>
-
-                <!-- Chakra-Drishti -->
                 <article class="xp-project">
                   <div class="project__top mono">
                     <span class="project__cat">Vision · Sensor Fusion · Edge AI</span>
@@ -375,8 +383,6 @@
                   </details>
                   <ul class="chips chips--sm"><li>Python</li><li>YOLO</li><li>ONNX Runtime</li><li>ByteTrack</li><li>pytest</li></ul>
                 </article>
-
-                <!-- Drone V2.0 -->
                 <article class="xp-project">
                   <div class="project__top mono">
                     <span class="project__cat">Sensor Integration · Data Eng.</span>
@@ -400,8 +406,6 @@
                   </details>
                   <ul class="chips chips--sm"><li>Python</li><li>JSON</li><li>Sensor Drivers</li><li>FastAPI</li><li>Data Validation</li><li>Logging</li></ul>
                 </article>
-
-                <!-- SENSING -->
                 <article class="xp-project">
                   <div class="project__top mono">
                     <span class="project__cat">Signal Processing · ML</span>
@@ -421,8 +425,6 @@
                   </details>
                   <ul class="chips chips--sm"><li>Python</li><li>NumPy</li><li>SciPy</li><li>FFT</li><li>Spectral Subtraction</li><li>SNR Estimation</li></ul>
                 </article>
-
-                <!-- Offline speech -->
                 <article class="xp-project">
                   <div class="project__top mono">
                     <span class="project__cat">Speech · NLP · Offline</span>
@@ -434,25 +436,27 @@
                 </article>
               </div>
             </div>
-          </li>
+          </section>
 
-          <li class="tl-item reveal">
-            <div class="tl-item__meta mono">
-              <span class="tl-item__date">Jun 2025 – Jul 2025</span>
-              <span class="tl-item__place">Delhi</span>
+          <section class="xp__panel" role="tabpanel" id="panel-drdo" aria-labelledby="tab-drdo">
+            <header class="xp__head">
+              <h3>AI &amp; Cyber Security Research Intern <span class="xp__org">@ DRDO</span></h3>
+              <p class="xp__meta mono">Jun 2025 – Jul 2025 <span>·</span> Delhi <span>·</span> Defence Research and Development Organisation</p>
+            </header>
+            <div class="seg" role="tablist" aria-label="DRDO details">
+              <button class="seg__btn" type="button" role="tab" id="seg-drdo-ov" aria-controls="sub-drdo-ov" aria-selected="true">Overview</button>
+              <button class="seg__btn" type="button" role="tab" id="seg-drdo-pr" aria-controls="sub-drdo-pr" aria-selected="false">Projects <span class="seg__count">1</span></button>
             </div>
-            <div class="tl-item__card">
-              <h3>AI &amp; Cyber Security Research Intern</h3>
-              <p class="tl-item__org">DRDO, Defence Research and Development Organisation</p>
+            <div class="seg__panel" role="tabpanel" id="sub-drdo-ov" aria-labelledby="seg-drdo-ov">
               <ul class="tl-item__points">
                 <li>Developed AI-based deepfake detection and malicious-bot identification models using computer vision and machine learning for multimedia authenticity and cybersecurity.</li>
                 <li>Implemented CNN-based image classification pipelines covering preprocessing, feature extraction, training, evaluation and inference.</li>
                 <li>Collaborated with research staff on AI-driven cybersecurity applications; received the official DRDO Internship Certification.</li>
               </ul>
               <ul class="chips chips--sm"><li>Computer Vision</li><li>CNN</li><li>Deepfake Detection</li><li>Cybersecurity</li></ul>
-
-              <p class="xp-projects__title mono">// project at drdo</p>
-              <div class="xp-projects xp-projects--single">
+            </div>
+            <div class="seg__panel" role="tabpanel" id="sub-drdo-pr" aria-labelledby="seg-drdo-pr">
+              <div class="xp-projects">
                 <article class="xp-project">
                   <div class="project__top mono">
                     <span class="project__cat">Vision · Multimodal · Security</span>
@@ -464,31 +468,29 @@
                 </article>
               </div>
             </div>
-          </li>
+          </section>
 
-          <li class="tl-item reveal">
-            <div class="tl-item__meta mono">
-              <span class="tl-item__date">Jun 2024 – Jul 2024</span>
-              <span class="tl-item__place">Jammu</span>
-            </div>
-            <div class="tl-item__card">
-              <h3>AI Robotics Intern</h3>
-              <p class="tl-item__org">Central University of Jammu</p>
+          <section class="xp__panel" role="tabpanel" id="panel-cuj" aria-labelledby="tab-cuj">
+            <header class="xp__head">
+              <h3>AI Robotics Intern <span class="xp__org">@ Central University of Jammu</span></h3>
+              <p class="xp__meta mono">Jun 2024 – Jul 2024 <span>·</span> Jammu</p>
+            </header>
+            <div class="xp__body">
               <ul class="tl-item__points">
                 <li>Built autonomous robotic navigation systems integrating computer vision, embedded AI and IoT sensor arrays.</li>
                 <li>Implemented obstacle detection, object recognition and navigation algorithms in Python and OpenCV for real-time robotic decision-making.</li>
               </ul>
               <ul class="chips chips--sm"><li>Robotics</li><li>OpenCV</li><li>Embedded AI</li><li>Python</li></ul>
             </div>
-          </li>
-        </ol>
+          </section>
+        </div>
       </div>
     </section>
 
     <!-- ============================ PROJECTS ============================ -->
-    <section class="section section--alt" id="projects">
+    <section class="section page" id="projects">
       <div class="container">
-        <header class="sec-head reveal">
+        <header class="sec-head reveal" data-num="04">
           <span class="sec-head__idx mono">[04]</span>
           <span class="sec-head__label mono">projects</span>
           <h2 class="sec-head__title">Personal <span class="hl">projects</span></h2>
@@ -542,9 +544,9 @@
     </section>
 
     <!-- ============================ EDUCATION + CERTS ============================ -->
-    <section class="section" id="education">
+    <section class="section page" id="education">
       <div class="container">
-        <header class="sec-head reveal">
+        <header class="sec-head reveal" data-num="05">
           <span class="sec-head__idx mono">[05]</span>
           <span class="sec-head__label mono">education &amp; certifications</span>
           <h2 class="sec-head__title">Always <span class="hl">learning</span></h2>
@@ -594,9 +596,9 @@
     </section>
 
     <!-- ============================ CONTACT ============================ -->
-    <section class="section section--alt" id="contact">
+    <section class="section page" id="contact">
       <div class="container">
-        <header class="sec-head reveal">
+        <header class="sec-head reveal" data-num="06">
           <span class="sec-head__idx mono">[06]</span>
           <span class="sec-head__label mono">contact</span>
           <h2 class="sec-head__title">Let's <span class="hl">connect</span></h2>
@@ -675,6 +677,14 @@
       </div>
     </section>
   </main>
+  <script>
+    (function () {
+      var el = document.getElementById(location.hash.slice(1));
+      if (!el || !el.classList.contains('page')) el = document.getElementById('hero');
+      el.classList.add('is-active');
+      document.body.setAttribute('data-page', el.id);
+    })();
+  </script>
 
   <!-- ============================ FOOTER ============================ -->
   <footer class="footer">
@@ -693,7 +703,6 @@
         <a href="mailto:riyakumari.cse33@gmail.com" aria-label="Email">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
         </a>
-        <a href="#hero" class="footer__top mono">top ↑</a>
       </div>
     </div>
   </footer>
@@ -701,6 +710,15 @@
   <button class="to-top" id="toTop" type="button" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
+
+  <dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal__inner">
+      <button class="modal__close" type="button" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal__body"></div>
+    </div>
+  </dialog>
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
