@@ -63,11 +63,13 @@
   /* ---------- Nav state + scroll progress ---------- */
   var nav = $('#nav');
   var bar = $('#scrollBar');
+  var toTopBtn = document.getElementById('toTop');
   var ticking = false;
   function onScroll() {
     var y = window.scrollY;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     if (nav) nav.classList.toggle('is-scrolled', y > 10);
+    if (toTopBtn) toTopBtn.classList.toggle('is-shown', y > 700);
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
     ticking = false;
   }
@@ -410,10 +412,20 @@
     });
   });
 
-  /* ---------- Contact form → mailto ---------- */
+  /* ---------- Contact form: Web3Forms if a key is set, otherwise mailto ---------- */
   var form = $('#contactForm');
   if (form) {
     var errEl = $('#formError');
+    var noteEl = $('#formNote');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var accessKey = (form.getAttribute('data-access-key') || '').trim();
+    if (accessKey && noteEl) noteEl.textContent = 'Your message comes straight to my inbox.';
+
+    var openMail = function (subj, body) {
+      window.location.href = 'mailto:riyakumari.cse33@gmail.com?subject=' +
+        encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var fName = $('#cf-name'), fEmail = $('#cf-email'), fSubject = $('#cf-subject'), fMsg = $('#cf-message');
@@ -436,10 +448,103 @@
       errEl.hidden = true;
       var subj = subject || ('Portfolio enquiry from ' + name);
       var body = message + '\n\n— ' + name + ' (' + email + ')';
-      window.location.href = 'mailto:riyakumari.cse33@gmail.com?subject=' +
-        encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-      toast('Opening your email app…');
+
+      if (form.botcheck && form.botcheck.checked) { form.reset(); return; } // bot filled the hidden field
+
+      if (!accessKey || !window.fetch) {
+        openMail(subj, body);
+        toast('Opening your email app…');
+        return;
+      }
+
+      var label = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: subj,
+          from_name: 'Portfolio contact form',
+          name: name,
+          email: email,
+          message: message
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.success) throw new Error('not sent');
+          form.reset();
+          toast('Thanks! Your message has been sent.');
+        })
+        .catch(function () {
+          toast('Could not send, opening your email app instead…');
+          openMail(subj, body);
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = label;
+        });
     });
+  }
+
+  /* ---------- Experience: fold company projects on phones ---------- */
+  $$('.xp-toggle').forEach(function (btn) {
+    var target = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!target) return;
+    var count = target.children.length;
+    btn.addEventListener('click', function () {
+      var open = target.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Hide projects' : 'Show ' + count + ' projects';
+      if (!open) btn.closest('.tl-item__card').scrollIntoView({ block: 'nearest' });
+    });
+  });
+
+  /* ---------- Back to top ---------- */
+  var toTop = $('#toTop');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- Cursor glow (mouse/trackpad only) ---------- */
+  var glow = $('#cursorGlow');
+  if (glow && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var gx = 0, gy = 0, tx = 0, ty = 0, glowRaf = null;
+    var glowStep = function () {
+      gx += (tx - gx) * 0.14;
+      gy += (ty - gy) * 0.14;
+      glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
+      glowRaf = (Math.abs(tx - gx) > 0.5 || Math.abs(ty - gy) > 0.5) ? requestAnimationFrame(glowStep) : null;
+    };
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!glow.classList.contains('is-on')) { gx = tx; gy = ty; glow.classList.add('is-on'); }
+      if (!glowRaf) glowRaf = requestAnimationFrame(glowStep);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { glow.classList.remove('is-on'); });
+  }
+
+  /* ---------- Intro loader ---------- */
+  if (root.classList.contains('is-loading')) {
+    var loader = $('#loader');
+    var t0 = Date.now();
+    var loaderGone = false;
+    var hideLoader = function () {
+      if (loaderGone) return;
+      loaderGone = true;
+      var wait = Math.max(0, 850 - (Date.now() - t0));
+      setTimeout(function () {
+        if (loader) loader.classList.add('is-done');
+        setTimeout(function () { root.classList.remove('is-loading'); }, 450);
+      }, wait);
+    };
+    if (document.readyState === 'complete') hideLoader();
+    else window.addEventListener('load', hideLoader);
+    setTimeout(hideLoader, 2000); // cap, in case a resource is slow
   }
 
   /* ---------- Footer year ---------- */

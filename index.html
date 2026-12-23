@@ -7,15 +7,33 @@
   <meta name="description" content="Riya Kumari — AI / ML Engineer building intelligent systems across machine learning, IoT, edge AI, real-time telemetry and signal processing." />
   <meta name="author" content="Riya Kumari" />
   <meta name="theme-color" content="#0a0e1a" />
-  <meta property="og:title" content="Riya Kumari · AI / ML Engineer" />
-  <meta property="og:description" content="Intelligent systems from field sensors to decisions: ML, IoT & Edge AI, signal processing." />
+  <!-- Site address: if the repo is renamed, update these URLs -->
+  <link rel="canonical" href="https://riya-kumari023.github.io/Riya_kumari_Portfolio/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Riya Kumari" />
+  <meta property="og:url" content="https://riya-kumari023.github.io/Riya_kumari_Portfolio/" />
+  <meta property="og:title" content="Riya Kumari · AI/ML System Engineer" />
+  <meta property="og:description" content="AI/ML engineer building intelligent systems end to end: machine learning, IoT &amp; edge AI, sensor fusion and signal processing." />
+  <meta property="og:image" content="https://riya-kumari023.github.io/Riya_kumari_Portfolio/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Riya Kumari, AI/ML System Engineer at Dhruva Technologies" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Riya Kumari · AI/ML System Engineer" />
+  <meta name="twitter:description" content="AI/ML engineer building intelligent systems end to end: machine learning, IoT &amp; edge AI, sensor fusion and signal processing." />
+  <meta name="twitter:image" content="https://riya-kumari023.github.io/Riya_kumari_Portfolio/assets/og-image.jpg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
   <!-- Apply saved theme before paint (prevents a flash of the wrong theme) -->
   <script>
     (function () {
       document.documentElement.classList.add('js');
+      try {
+        if (!sessionStorage.getItem('rk-intro') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('is-loading');
+          sessionStorage.setItem('rk-intro', '1');
+        }
+      } catch (e) {}
       try {
         var t = localStorage.getItem('rk-theme');
         if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -24,12 +42,17 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__logo"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
@@ -270,8 +293,11 @@
               </details>
               <ul class="chips chips--sm"><li>IoT</li><li>MQTT</li><li>Edge AI</li><li>Sensor Fusion</li><li>ConvLSTM</li><li>XGBoost</li><li>FastAPI</li><li>Docker</li></ul>
 
-              <p class="xp-projects__title mono">// projects at dhruva technologies · 6</p>
-              <div class="xp-projects">
+              <div class="xp-projects__head">
+                <p class="xp-projects__title mono">// projects at dhruva technologies<span class="xp-count"> · 6</span></p>
+                <button class="xp-toggle mono" type="button" aria-expanded="false" aria-controls="xpDhruva">Show 6 projects</button>
+              </div>
+              <div class="xp-projects xp-projects--collapsible" id="xpDhruva">
                 <!-- DRISHTI -->
                 <article class="xp-project">
                   <div class="project__top mono">
@@ -615,7 +641,10 @@
             </ul>
           </div>
 
-          <form class="contact-form reveal" id="contactForm" novalidate>
+          <!-- To deliver messages straight to the inbox, paste a Web3Forms access key into data-access-key.
+               Empty key = the form opens the visitor's email app instead. -->
+          <form class="contact-form reveal" id="contactForm" novalidate data-access-key="">
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="field">
               <label for="cf-name">Your name</label>
               <input id="cf-name" name="name" type="text" autocomplete="name" required />
@@ -637,7 +666,7 @@
               Send Message
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             </button>
-            <p class="form-note mono">Opens your email app with the message filled in.</p>
+            <p class="form-note mono" id="formNote">Opens your email app with the message filled in.</p>
           </form>
         </div>
       </div>
@@ -665,6 +694,10 @@
       </div>
     </div>
   </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 

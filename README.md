@@ -12,7 +12,8 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
   (animations pause when off-screen and respect reduced-motion)
 - Typed "MQTT telemetry" profile console
 - Experience timeline, filterable projects, education and certifications
-- Contact form that opens the visitor's email app (no third-party form service)
+- Contact form: sends through Web3Forms when an access key is set on the form (`data-access-key`), otherwise opens the visitor's email app
+- Link-preview image (`assets/og-image.jpg`), self-hosted fonts (`fonts/`, SIL OFL), short intro loader, cursor glow, back-to-top button
 - Responsive down to small phones; keyboard and screen-reader friendly
 
 ## Structure
