@@ -7,7 +7,9 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
 ## Features
 
 - Dark and light theme (follows the system setting, remembers the visitor's choice)
-- Animated sensor-mesh hero with lightning arcs (pauses when off-screen, respects reduced-motion)
+- Indigo → purple → pink gradient theme with Poppins, Inter and JetBrains Mono
+- Interactive particle-network hero, animated gradient name and rotating typed roles
+  (animations pause when off-screen and respect reduced-motion)
 - Typed "MQTT telemetry" profile console
 - Experience timeline, filterable projects, education and certifications
 - Contact form that opens the visitor's email app (no third-party form service)

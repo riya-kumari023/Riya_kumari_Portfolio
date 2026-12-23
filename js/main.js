@@ -25,7 +25,7 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
-    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#f5f3ee' : '#0b0f14');
+    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#f8fafc' : '#0a0e1a');
     if (themeBtn) themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
     document.dispatchEvent(new CustomEvent('themechange'));
   }
@@ -204,23 +204,49 @@
     else typeConsole();
   }
 
-  /* ---------- Hero canvas: sensor mesh with lightning arcs ---------- */
+  /* ---------- Rotating role typer ---------- */
+  var typedEl = $('#typedRole');
+  if (typedEl) {
+    var roles = ['AI / ML Engineer', 'Intelligent Systems', 'IoT & Edge AI', 'Sensor Fusion', 'Signal Processing'];
+    if (reduceMotion) {
+      typedEl.textContent = roles.join(' · ');
+    } else {
+      var ri = 0, chars = roles[0].length, deleting = true;
+      var typeStep = function () {
+        var word = roles[ri];
+        if (deleting) {
+          chars--;
+          typedEl.textContent = word.slice(0, chars);
+          if (chars <= 0) { deleting = false; ri = (ri + 1) % roles.length; return setTimeout(typeStep, 350); }
+          return setTimeout(typeStep, 35);
+        }
+        word = roles[ri];
+        chars++;
+        typedEl.textContent = word.slice(0, chars);
+        if (chars >= word.length) { deleting = true; return setTimeout(typeStep, 1800); }
+        setTimeout(typeStep, 75);
+      };
+      setTimeout(typeStep, 2200);
+    }
+  }
+
+  /* ---------- Hero canvas: particle network ---------- */
   var canvas = $('#meshCanvas');
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
     var hero = canvas.parentElement;
     var W = 0, H = 0, DPR = 1;
-    var nodes = [], arcs = [];
+    var nodes = [];
     var colors = {};
     var pointer = { x: -9999, y: -9999 };
-    var running = false, rafId = null, lastArc = 0, nextArcIn = 900;
-    var LINK = 150;
+    var running = false, rafId = null;
+    var LINK = 140, HOVER = 170;
 
     function readColors() {
       var cs = getComputedStyle(root);
-      colors.node = cs.getPropertyValue('--mesh-node').trim() || '45,212,191';
-      colors.link = cs.getPropertyValue('--mesh-link').trim() || '163,177,191';
-      colors.arc = cs.getPropertyValue('--mesh-arc').trim() || '255,197,61';
+      colors.node = cs.getPropertyValue('--mesh-node').trim() || '129,140,248';
+      colors.link = cs.getPropertyValue('--mesh-link').trim() || '148,163,184';
+      colors.hover = cs.getPropertyValue('--mesh-hover').trim() || '192,132,252';
       colors.light = root.getAttribute('data-theme') === 'light';
     }
 
@@ -231,66 +257,39 @@
       canvas.width = Math.round(W * DPR);
       canvas.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      var count = Math.max(18, Math.min(72, Math.round((W * H) / 19000)));
+      var count = Math.max(20, Math.min(80, Math.round((W * H) / 17000)));
       nodes = [];
       for (var i = 0; i < count; i++) {
         nodes.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.22,
-          r: Math.random() * 1.4 + 1.2,
-          pulse: 0
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 1.5 + 1
         });
       }
-      arcs = [];
-      if (!running) draw(performance.now());
+      if (!running) draw();
     }
 
-    // jagged bolt between two points (midpoint displacement)
-    function boltPath(x1, y1, x2, y2, disp, out) {
-      if (disp < 3) { out.push([x2, y2]); return; }
-      var mx = (x1 + x2) / 2 + (Math.random() - 0.5) * disp;
-      var my = (y1 + y2) / 2 + (Math.random() - 0.5) * disp;
-      boltPath(x1, y1, mx, my, disp / 2, out);
-      boltPath(mx, my, x2, y2, disp / 2, out);
-    }
-
-    function spawnArc() {
-      if (nodes.length < 2) return;
-      var a = nodes[(Math.random() * nodes.length) | 0];
-      var best = null, bestD = Infinity;
-      for (var i = 0; i < nodes.length; i++) {
-        var b = nodes[i];
-        if (b === a) continue;
-        var d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d > 60 && d < 240 && d < bestD && Math.random() > 0.35) { best = b; bestD = d; }
-      }
-      if (!best) return;
-      var pts = [[a.x, a.y]];
-      boltPath(a.x, a.y, best.x, best.y, bestD * 0.35, pts);
-      arcs.push({ pts: pts, life: 1 });
-      a.pulse = 1; best.pulse = 1;
-    }
-
-    function draw(t) {
+    function draw() {
       ctx.clearRect(0, 0, W, H);
       var i, j, n, m, dx, dy, d;
 
-      // move
       if (running) {
         for (i = 0; i < nodes.length; i++) {
           n = nodes[i];
+          // gentle pull toward the pointer (classic "grab" effect)
+          dx = pointer.x - n.x; dy = pointer.y - n.y;
+          d = Math.sqrt(dx * dx + dy * dy);
+          if (d < HOVER && d > 1) { n.x += dx / d * 0.15; n.y += dy / d * 0.15; }
           n.x += n.vx; n.y += n.vy;
-          if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;
-          if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
-          n.pulse *= 0.955;
+          if (n.x < 0 || n.x > W) n.vx *= -1;
+          if (n.y < 0 || n.y > H) n.vy *= -1;
         }
       }
 
-      // links
       ctx.lineWidth = 1;
-      var linkAlpha = colors.light ? 0.16 : 0.13;
+      var linkAlpha = colors.light ? 0.18 : 0.16;
       for (i = 0; i < nodes.length; i++) {
         n = nodes[i];
         for (j = i + 1; j < nodes.length; j++) {
@@ -302,48 +301,17 @@
             ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
           }
         }
-        // pointer links
         dx = n.x - pointer.x; dy = n.y - pointer.y;
         d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 180) {
-          ctx.strokeStyle = 'rgba(' + colors.arc + ',' + (0.35 * (1 - d / 180)).toFixed(3) + ')';
+        if (d < HOVER) {
+          ctx.strokeStyle = 'rgba(' + colors.hover + ',' + (0.5 * (1 - d / HOVER)).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
         }
       }
 
-      // arcs
-      if (running && t - lastArc > nextArcIn) {
-        spawnArc();
-        lastArc = t;
-        nextArcIn = 900 + Math.random() * 1800;
-      }
-      for (i = arcs.length - 1; i >= 0; i--) {
-        var arc = arcs[i];
-        var flick = arc.life > 0.75 ? (Math.random() > 0.3 ? 1 : 0.4) : 1;
-        ctx.save();
-        ctx.shadowColor = 'rgba(' + colors.arc + ',0.9)';
-        ctx.shadowBlur = 14;
-        ctx.strokeStyle = 'rgba(' + colors.arc + ',' + (arc.life * flick).toFixed(3) + ')';
-        ctx.lineWidth = 1.6 * arc.life + 0.4;
-        ctx.beginPath();
-        ctx.moveTo(arc.pts[0][0], arc.pts[0][1]);
-        for (j = 1; j < arc.pts.length; j++) ctx.lineTo(arc.pts[j][0], arc.pts[j][1]);
-        ctx.stroke();
-        ctx.restore();
-        arc.life -= 0.028;
-        if (arc.life <= 0) arcs.splice(i, 1);
-      }
-
-      // nodes
       for (i = 0; i < nodes.length; i++) {
         n = nodes[i];
-        if (n.pulse > 0.05) {
-          ctx.fillStyle = 'rgba(' + colors.arc + ',' + (n.pulse * 0.25).toFixed(3) + ')';
-          ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 10 * n.pulse, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.fillStyle = n.pulse > 0.2
-          ? 'rgba(' + colors.arc + ',0.95)'
-          : 'rgba(' + colors.node + ',' + (colors.light ? 0.55 : 0.6) + ')';
+        ctx.fillStyle = 'rgba(' + colors.node + ',' + (colors.light ? 0.55 : 0.7) + ')';
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
       }
 
@@ -370,7 +338,7 @@
     });
     document.addEventListener('themechange', function () {
       readColors();
-      if (!running) draw(performance.now());
+      if (!running) draw();
     });
     hero.addEventListener('pointermove', function (e) {
       var r = hero.getBoundingClientRect();
