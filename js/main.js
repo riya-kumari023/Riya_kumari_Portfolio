@@ -119,43 +119,10 @@
     revealEls.forEach(function (el) { revObs.observe(el); });
   });
 
-  /* ---------- Nav: capsule, sliding pill, progress bar, timeline fill ---------- */
+  /* ---------- Nav capsule, progress bar, timeline fill ---------- */
   var nav = $('#nav');
   var bar = $('#scrollBar');
   var toTopBtn = $('#toTop');
-  var navLinks = links ? $$('a', links) : [];
-  var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  var pill = null;
-  if (links) {
-    pill = document.createElement('span');
-    pill.className = 'nav__pill';
-    pill.setAttribute('aria-hidden', 'true');
-    links.insertBefore(pill, links.firstChild);
-  }
-  var activeId = null;
-
-  function movePill() {
-    if (!pill) return;
-    var a = links.querySelector('a.is-active');
-    if (!a || !a.offsetWidth) { pill.classList.remove('is-on'); return; }
-    var first = !pill.classList.contains('is-on');
-    if (first) pill.style.transition = 'none'; // appear in place, don't slide in from the left
-    pill.style.width = a.offsetWidth + 'px';
-    pill.style.height = a.offsetHeight + 'px';
-    pill.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
-    if (first) { void pill.offsetWidth; pill.style.transition = ''; }
-    pill.classList.add('is-on');
-  }
-  function setActive(id) {
-    if (id === activeId) return;
-    activeId = id;
-    navLinks.forEach(function (a) {
-      var on = a.getAttribute('href') === '#' + id;
-      a.classList.toggle('is-active', on);
-      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
-    movePill();
-  }
 
   var journey = $('.journey');
   var roleItems = journey ? $$('.role', journey) : [];
@@ -176,19 +143,13 @@
     if (nav) nav.classList.toggle('is-scrolled', y > 10);
     if (toTopBtn) toTopBtn.classList.toggle('is-shown', y > 700);
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-    // the section whose top has passed 40% of the screen is "current"
-    var id = null;
-    sections.forEach(function (sec) { if (sec && sec.getBoundingClientRect().top <= vh * 0.4) id = sec.id; });
-    if (max > 0 && y >= max - 2 && sections.length) id = sections[sections.length - 1].id;
-    setActive(id);
     updateJourney(vh);
     ticking = false;
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
-  window.addEventListener('resize', function () { onScroll(); movePill(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   /* ---------- Count-up stats ---------- */

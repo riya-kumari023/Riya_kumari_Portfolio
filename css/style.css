@@ -1638,26 +1638,36 @@ svg.i-fill { fill: currentColor; stroke: none; }
 .nav.is-scrolled .logo__bolt { width: 26px; height: 26px; padding: 5px; }
 .nav.is-scrolled .icon-btn { width: 36px; height: 36px; border-radius: 50%; }
 
-/* Gradient pill that glides to the link of the section you're reading */
-.nav__links { position: relative; }
+/* Gradient pill behind the current page's link.
+   Between pages it glides from the old link to the new one (view transitions). */
 .nav__links a { z-index: 1; }
 .nav__pill {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
+  inset: 0;
+  z-index: -1;
   border-radius: var(--pill);
   background: var(--gradient);
   box-shadow: 0 8px 22px -8px rgba(139, 92, 246, 0.75);
-  opacity: 0;
   pointer-events: none;
-  transition: transform 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s ease;
+  view-transition-name: nav-pill;
 }
-.nav__pill.is-on { opacity: 1; }
 .nav__links a.is-active { color: #fff; }
 .nav__links a.is-active:hover { background: none; }
 .nav__links a.is-active::after { display: none; }
+
+/* ---------- Separate pages: footer stays at the bottom of short pages ---------- */
+body { display: flex; flex-direction: column; min-height: 100svh; }
+main { flex: 1 0 auto; }
+main > .section:first-child { padding-top: calc(var(--nav-h) + 64px); }
+
+/* Soft fade between pages; the nav stays put while the pill slides */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root) { animation: vt-out 0.22s ease both; }
+::view-transition-new(root) { animation: vt-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+::view-transition-group(nav-pill) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
 
 /* ---------- Headings rise in, word by word ---------- */
 .sec-head__title .w {
@@ -1959,6 +1969,7 @@ html.modal-open { overflow: hidden; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   *,
   *::before,

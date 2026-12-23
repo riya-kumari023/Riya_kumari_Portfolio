@@ -6,8 +6,11 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
 
 ## Features
 
-- One smooth page: the top bar turns into a floating glass capsule when you scroll, and a
-  gradient pill glides to the menu link of the section you're reading
+- Separate pages: Home, About, Skills, Experience, Projects, Education and Contact. Moving
+  between pages is a soft fade, and the gradient pill in the menu glides from the old link to
+  the new one (cross-document view transitions; other browsers just load the page)
+- The top bar turns into a floating glass capsule when you scroll
+- Old one-page links such as `…/#contact` open the matching page
 - Section headings rise in word by word; cards fade up as they come into view; the hero
   drifts away softly as you scroll (browsers with scroll-driven animations)
 - Experience timeline whose line fills as you scroll; each job lists its projects as short
@@ -25,7 +28,9 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
 ## Structure
 
 ```
-index.html                  page content
+index.html                  home (hero)
+about.html, skills.html, experience.html,
+projects.html, education.html, contact.html
 css/style.css               all styles (theme tokens at the top)
 css/fonts.css               self-hosted font faces
 js/main.js                  scroll effects, nav pill, pop-up, interactions and canvas animation
@@ -42,8 +47,10 @@ python3 -m http.server 8000
 
 ## Updating content
 
-Everything is in `index.html`, one `<section>` per block (`#hero`, `#about`, `#skills`,
-`#experience`, `#projects`, `#education`, `#contact`). Each job under Experience is an
+Each page is its own HTML file with the same head, menu and footer; a change to the menu or
+footer has to be made in all seven files. In the menu, the current page's link carries
+`class="is-active" aria-current="page"` and the `nav__pill` span. Each job under Experience
+(`experience.html`) is an
 `<li class="role">` in the `.journey` list; its projects are `<article class="xp-project">`
 cards inside `.xp-projects--compact`. A card shows a short version and the pop-up shows
 the whole card. To update the resume, replace
@@ -51,7 +58,7 @@ the whole card. To update the resume, replace
 
 ### Adding a personal project
 
-The `#projects` section shows a "coming soon" panel. To add projects, delete the
-`projects-soon` block in `index.html` and copy the commented `<article>` template
-inside `#projectGrid` (it has slots for a live demo and a code link). Company work
-lives under each job in `#experience`.
+`projects.html` shows a "coming soon" panel. To add projects, delete the
+`projects-soon` block and copy the commented `<article>` template inside `#projectGrid`
+(it has slots for a live demo and a code link). Company work lives under each job in
+`experience.html`.
