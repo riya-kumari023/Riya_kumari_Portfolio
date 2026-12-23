@@ -334,8 +334,8 @@ svg.i-fill { fill: currentColor; stroke: none; }
   position: relative;
   min-height: 100svh;
   display: flex;
-  align-items: center;
-  padding: calc(var(--nav-h) + 40px) 0 90px;
+  flex-direction: column;
+  padding: calc(var(--nav-h) + 40px) 0 28px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -383,6 +383,7 @@ svg.i-fill { fill: currentColor; stroke: none; }
 }
 
 .hero__grid {
+  margin-block: auto;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: 56px;
@@ -564,27 +565,44 @@ svg.i-fill { fill: currentColor; stroke: none; }
   animation: blink 1s steps(2, start) infinite;
 }
 
-.hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 26px;
-  transform: translateX(-50%);
-  display: inline-flex;
-  flex-direction: column;
+
+/* Tech-stack marquee at the bottom of the hero */
+.marquee {
+  width: 100%;
+  margin-top: 56px;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__group { display: flex; align-items: center; padding: 16px 0; }
+.marquee__group li {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-3);
+  gap: 14px;
+  padding: 0 18px;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: color var(--dur-fast);
 }
-.hero__scroll-line {
-  width: 1px;
-  height: 36px;
-  background: linear-gradient(var(--accent), transparent);
-  animation: drip 2s var(--ease) infinite;
-  transform-origin: top;
+.marquee__group li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gradient);
 }
+.marquee__group li:hover { color: var(--text); }
 
 /* ---------- Sections ---------- */
 .section { padding: 110px 0; position: relative; }
@@ -1464,16 +1482,12 @@ svg.i-fill { fill: currentColor; stroke: none; }
 @keyframes blink { to { visibility: hidden; } }
 @keyframes gradient-shift { to { background-position: 300% 0; } }
 @keyframes pulse { 50% { transform: scale(1.08); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes load-bar { from { width: 0; } to { width: 100%; } }
 @keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
 @keyframes float {
   from { transform: translate(0, 0) scale(1); }
   to { transform: translate(-4%, 6%) scale(1.08); }
-}
-@keyframes drip {
-  0% { transform: scaleY(0); opacity: 1; }
-  60% { transform: scaleY(1); opacity: 1; }
-  100% { transform: scaleY(1); opacity: 0; }
 }
 
 /* ---------- Responsive ---------- */
@@ -1532,8 +1546,10 @@ svg.i-fill { fill: currentColor; stroke: none; }
   .hero__stats { grid-template-columns: repeat(2, 1fr); width: 100%; }
   .hero__stats li:nth-child(3) { border-left: none; }
   .hero__stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .hero__scroll { display: none; }
   .console__body { min-height: 0; font-size: 0.76rem; padding: 16px; }
+  .marquee { margin-top: 40px; }
+  .marquee__group { padding: 12px 0; }
+  .marquee__group li { font-size: 0.82rem; padding: 0 14px; }
   .focus-grid,
   .skills,
   .projects { grid-template-columns: 1fr; }
@@ -1563,4 +1579,7 @@ svg.i-fill { fill: currentColor; stroke: none; }
     transition-duration: 0.01ms !important;
   }
   .js .reveal { opacity: 1; transform: none; }
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee__group[aria-hidden='true'] { display: none; }
+  .marquee__track { animation: none !important; }
 }
