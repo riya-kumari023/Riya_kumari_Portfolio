@@ -282,6 +282,11 @@ svg {
 [data-theme='dark'] .i-moon,
 [data-theme='light'] .i-sun { display: none; }
 
+svg.i-fill { fill: currentColor; stroke: none; }
+.icon-btn--lg { width: 46px; height: 46px; border-radius: 50%; border-color: var(--line-strong); }
+.icon-btn--lg:hover { color: var(--accent-ink); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); transform: translateY(-2px); }
+.hero__social { display: inline-flex; align-items: center; gap: 10px; margin-left: 4px; }
+
 .nav__burger { display: none; gap: 4px; align-content: center; }
 .nav__burger span {
   display: block;
