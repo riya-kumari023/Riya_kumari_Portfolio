@@ -697,6 +697,7 @@ svg.i-fill { fill: currentColor; stroke: none; }
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
+.focus-grid > .focus-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .focus-card { padding: 24px; overflow: hidden; }
 .focus-card::before {
   content: '';
@@ -1088,13 +1089,15 @@ svg.i-fill { fill: currentColor; stroke: none; }
 .project__more[open] summary::before { content: '−'; }
 .project__more summary:hover { color: var(--accent-ink); border-color: var(--accent); }
 .project__more ul { margin-top: 14px; display: grid; gap: 8px; }
-.project__more li {
+.project__more li,
+.project__list li {
   position: relative;
   padding-left: 20px;
   font-size: 0.89rem;
   color: var(--text-2);
 }
-.project__more li::before {
+.project__more li::before,
+.project__list li::before {
   content: '';
   position: absolute;
   left: 2px;
@@ -1103,6 +1106,11 @@ svg.i-fill { fill: currentColor; stroke: none; }
   height: 1.5px;
   background: var(--accent-2);
 }
+
+/* "Building next" card: the list, not the intro, takes the spare height */
+.project--next p { flex: none; }
+.project__list { flex: 1; display: grid; align-content: start; gap: 12px; }
+.project__list strong { color: var(--text); font-weight: 600; }
 
 .projects__empty { margin-top: 20px; color: var(--text-3); }
 

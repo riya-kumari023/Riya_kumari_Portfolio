@@ -186,7 +186,7 @@
     [['', '  '], ['c-key', '"base"'], ['c-pun', ': '], ['c-str', '"New Delhi, IN"'], ['c-pun', ',']],
     [['', '  '], ['c-key', '"focus"'], ['c-pun', ': [']],
     [['', '    '], ['c-str', '"lightning nowcasting"'], ['c-pun', ', '], ['c-str', '"IoT telemetry"'], ['c-pun', ',']],
-    [['', '    '], ['c-str', '"signal processing"'], ['c-pun', ', '], ['c-str', '"offline AI"']],
+    [['', '    '], ['c-str', '"offline AI"']],
     [['', '  '], ['c-pun', '],']],
     [['', '  '], ['c-key', '"stack"'], ['c-pun', ': ['], ['c-str', '"Python"'], ['c-pun', ', '], ['c-str', '"PyTorch"'], ['c-pun', ', '], ['c-str', '"FastAPI"'], ['c-pun', ', '], ['c-str', '"MQTT"'], ['c-pun', ', '], ['c-str', '"Docker"'], ['c-pun', ']']],
     [['c-pun', '}']]
@@ -244,7 +244,7 @@
   /* ---------- Rotating role typer ---------- */
   var typedEl = $('#typedRole');
   if (typedEl) {
-    var roles = ['AI / ML Engineer', 'Intelligent Systems', 'IoT & Edge AI', 'Sensor Fusion', 'Signal Processing'];
+    var roles = ['AI / ML Engineer', 'Intelligent Systems', 'IoT & Edge AI', 'Sensor Fusion'];
     if (reduceMotion) {
       typedEl.textContent = roles.join(' · ');
     } else {

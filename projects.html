@@ -100,34 +100,67 @@
           <h2 class="sec-head__title">Personal <span class="hl">projects</span></h2>
         </header>
 
-        <div class="projects-soon reveal">
-          <p class="status-pill mono"><span class="status-pill__dot"></span>building &amp; deploying</p>
-          <h3>My own projects are on the way</h3>
-          <p>
-            I'm building and hosting personal projects right now. They'll appear here with live demos and source code.
-            Until then, the work I've done in industry is listed under <a href="experience.html">Experience</a>.
-          </p>
-          <div class="projects-soon__cta">
-            <a href="experience.html" class="btn btn--ghost">See industry work</a>
-            <a href="https://github.com/riya-kumari023" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">
-              GitHub
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-          </div>
-        </div>
-
         <!--
           ADDING PERSONAL PROJECTS
-          1. Delete the "projects-soon" block above.
-          2. Copy the <article> template below into the grid, once per project, and un-comment it.
+          1. Copy the <article> template at the end of the grid, once per project, and un-comment it.
              Use project--featured on up to two cards to make them wider.
-          3. data-cats holds filter tags (ml, iot, fusion, signal, vision). To show filter buttons, add:
+             When a project from the "Building next" card ships, remove it from that card's list.
+          2. data-cats holds filter tags (ml, iot, fusion, vision). To show filter buttons, add:
              <div class="filters" role="group" aria-label="Filter projects">
                <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
                <button class="filter" type="button" data-filter="ml" aria-pressed="false">AI / ML</button>
              </div>
         -->
         <div class="projects" id="projectGrid">
+          <article class="project project--featured reveal" data-cats="ml">
+            <div class="project__top mono">
+              <span class="project__cat">GenAI · Search · RAG</span>
+              <span class="project__year">2026</span>
+            </div>
+            <h3>RAG Knowledge Assistant</h3>
+            <p>Question answering over your own documents, running entirely on a laptop CPU. Hybrid search (keyword and vector search, merged with reciprocal rank fusion), benchmarked on BEIR SciFact. Answer generation with a local LLM is next.</p>
+            <p class="project__note mono"><span aria-hidden="true">●</span>In progress: stage 1 of 3, retrieval, is done.</p>
+            <div class="metrics" aria-label="Benchmark results on BEIR SciFact">
+              <div class="metric"><abbr title="Ranking quality of the top 10 results, 0 to 1 (higher is better)">nDCG@10</abbr><strong>0.734</strong></div>
+              <div class="metric"><abbr title="Share of relevant abstracts found in the top 10 (higher is better)">Recall@10</abbr><strong>0.855</strong></div>
+              <div class="metric"><abbr title="Share of relevant abstracts found in the top 100 (higher is better)">Recall@100</abbr><strong>0.965</strong></div>
+              <div class="metric"><abbr title="Median time per query on a laptop CPU (lower is better)">p50</abbr><strong>46 ms</strong></div>
+            </div>
+            <p class="project__caption mono">BEIR SciFact · 300 queries · keyword-only baseline nDCG@10 0.684 · CPU only</p>
+            <p class="project__badge mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>31 / 31 pytest tests passed</p>
+            <details class="project__more">
+              <summary class="mono">What I built</summary>
+              <ul>
+                <li>Sentence-aware chunking with overlap, and loaders for .txt, .md and .pdf files.</li>
+                <li>Vector search with bge-small-en-v1.5 (ONNX) in Qdrant, and BM25 keyword search with stemming.</li>
+                <li>Hybrid search with reciprocal rank fusion, 5 nDCG points above keyword search alone.</li>
+                <li>An evaluation harness for nDCG, recall, MRR and latency, checked against published BEIR results.</li>
+                <li>Measured that a web-trained cross-encoder reranker lowered quality on scientific text (0.702) and was 27× slower, so reranking is off by default.</li>
+              </ul>
+            </details>
+            <ul class="chips chips--sm"><li>Python</li><li>Qdrant</li><li>BM25</li><li>Embeddings</li><li>ONNX Runtime</li><li>pytest</li></ul>
+            <div class="project__links">
+              <a href="https://github.com/riya-kumari023/rag-knowledge-assistant" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project project--half project--next reveal" data-cats="ml">
+            <div class="project__top mono">
+              <span class="project__cat">Up next</span>
+              <span class="project__year">2027</span>
+            </div>
+            <h3>Building next</h3>
+            <p>Each project appears here once its code, tests and measured results are public.</p>
+            <ul class="project__list">
+              <li><strong>AI data analyst agent:</strong> plain-English questions turned into SQL that the agent runs and corrects, scored on a text-to-SQL benchmark.</li>
+              <li><strong>LLM fine-tuning:</strong> a small open model trained with LoRA to extract structured data from documents, compared with prompting alone.</li>
+              <li><strong>MLOps pipeline:</strong> from training to a deployed model, with experiment tracking, drift monitoring and retraining.</li>
+            </ul>
+            <div class="project__links">
+              <a href="https://github.com/riya-kumari023" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
           <!--
           <article class="project reveal" data-cats="ml">
             <div class="project__top mono">
