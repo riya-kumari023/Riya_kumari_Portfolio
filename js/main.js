@@ -36,7 +36,7 @@
     if (themeBtn) themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
     document.dispatchEvent(new CustomEvent('themechange'));
   }
-  applyTheme(root.getAttribute('data-theme') || 'light');
+  applyTheme(root.getAttribute('data-theme') || 'dark');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';

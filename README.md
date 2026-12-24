@@ -16,7 +16,7 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
   drifts away softly as you scroll (browsers with scroll-driven animations)
 - Experience timeline whose line fills as you scroll; each job lists its projects as short
   cards (a swipeable row on phones) that open a details pop-up with metrics and key contributions
-- Light theme by default, with a dark theme one click away (the visitor's choice is remembered)
+- Dark theme by default, with a light theme one click away (the visitor's choice is remembered)
 - Indigo → purple → pink gradient theme with Poppins, Inter and JetBrains Mono
 - Interactive particle-network hero, animated gradient name and rotating typed roles
   (animations pause when off-screen and respect reduced-motion)
