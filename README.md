@@ -25,7 +25,13 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
 - Contact form: sends through Web3Forms when an access key is set on the form (`data-access-key`), otherwise opens the visitor's email app
 - Link-preview image (`assets/og-image.jpg`), self-hosted fonts (`fonts/`, SIL OFL), short intro loader, cursor glow, tech-stack marquee
 - Responsive down to small phones; keyboard and screen-reader friendly
-- **3D preview (`world.html`, not linked yet):** a night-time sensor island built with three.js.
+- Soft 3D background on every page (`js/sky3d.js`): floating crystal stations in the side
+  margins, storm clouds with the odd lightning strike, drifting motes and a small drone that
+  flies past now and then. The camera sinks as you scroll and leans toward the mouse. It loads
+  after the page, follows the light/dark theme, drops quality on slow devices, and is off for
+  reduced motion, Save-Data and browsers without WebGL
+- A **3D** button in the menu of every page, and an "Explore my work in 3D" card on the home page
+- **3D island (`world.html`):** a night-time sensor island built with three.js.
   Each glowing crystal station is a project; a drone flies to the one you pick and a panel
   opens with its details. Skills orbit as floating names and storm clouds throw lightning.
   Drag to look around, scroll or pinch to zoom, ← → to move between projects, Esc to go back.
@@ -42,6 +48,7 @@ projects.html, education.html, contact.html
 css/style.css               all styles (theme tokens at the top)
 css/fonts.css               self-hosted font faces
 js/main.js                  scroll effects, nav pill, pop-up, interactions and canvas animation
+js/sky3d.js                 soft 3D background on every page
 world.html, css/world.css,
 js/world.js                 3D island preview (reads its projects from experience.html)
 vendor/three/               three.js r188 (MIT), bundled and minified; see vendor/three/README.txt

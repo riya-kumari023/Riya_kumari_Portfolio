@@ -926,6 +926,19 @@ function start(projects) {
 /* =====================================================================
    Boot
    ===================================================================== */
+/* "Classic site" goes back to the classic page the visitor came from */
+(function classicBack() {
+  try {
+    if (!document.referrer) return;
+    const r = new URL(document.referrer);
+    if (r.origin !== location.origin) return;
+    const dir = location.pathname.replace(/[^/]*$/, '');
+    const m = /^(index|about|skills|experience|projects|education|contact)\.html$/.exec(r.pathname.slice(dir.length));
+    if (!m || m[1] === 'index') return;
+    document.querySelectorAll('a[data-classic]').forEach((a) => { a.href = m[0]; });
+  } catch (e) { /* keep the default link */ }
+})();
+
 (async function boot() {
   if (reduceMotion) {
     showFallback('Your device is set to reduce motion, so the 3D island stays off. Everything is on the classic site.');

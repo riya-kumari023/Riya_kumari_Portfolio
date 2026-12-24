@@ -2113,3 +2113,106 @@ html.modal-open { overflow: hidden; }
   .js .role:not(.is-visible) .xp-project { opacity: 1; }
   .js .role .xp-project { animation: none !important; }
 }
+
+/* =====================================================================
+   3D SKY + 3D ENTRY POINTS
+   ===================================================================== */
+
+/* Soft 3D background drawn by js/sky3d.js (fades in once it is ready) */
+.sky3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease);
+}
+.sky3d.is-on { opacity: 1; }
+/* on wide screens the middle column (where the text is) is dimmed */
+@media (min-width: 761px) {
+  .sky3d {
+    --sky-mask: linear-gradient(to right, #000 0, #000 calc(50% - 600px), rgba(0, 0, 0, 0.4) calc(50% - 530px), rgba(0, 0, 0, 0.4) calc(50% + 530px), #000 calc(50% + 600px), #000 100%);
+    -webkit-mask-image: var(--sky-mask);
+    mask-image: var(--sky-mask);
+  }
+}
+/* the 3D sky replaces the flat particle network on the home page */
+.sky-on .hero__canvas,
+.sky-on .hero::after { display: none; }
+
+/* "3D" button in the menu, on every page */
+.nav__3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 11px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gradient) border-box;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast), color var(--dur-fast);
+}
+.nav__3d svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.9;
+  color: var(--accent-ink);
+  transition: transform 0.5s var(--ease), color var(--dur-fast);
+}
+.nav__3d:hover {
+  background: var(--gradient) padding-box, var(--gradient) border-box;
+  color: #fff;
+  box-shadow: 0 8px 22px -8px rgba(168, 85, 247, 0.65);
+  transform: translateY(-1px);
+}
+.nav__3d:hover svg { color: #fff; transform: rotate(-14deg) scale(1.1); }
+.nav__3d:active { transform: scale(0.96); }
+
+/* "Explore my work in 3D" card under the console on the home page */
+.hero__side { display: grid; gap: 16px; min-width: 0; }
+.hero__3d {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  box-shadow: var(--shadow);
+  transition: border-color var(--dur-fast), transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+.hero__3d-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(168, 85, 247, 0.7);
+}
+.hero__3d-icon svg { width: 22px; height: 22px; }
+.hero__3d-text { display: grid; gap: 1px; min-width: 0; line-height: 1.35; }
+.hero__3d-text strong { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; color: var(--text); }
+.hero__3d-text small { font-size: 0.82rem; color: var(--text-2); }
+.hero__3d-arrow { margin-left: auto; flex: none; color: var(--accent-ink); transition: transform var(--dur-fast); }
+.hero__3d:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--glow); }
+.hero__3d:hover .hero__3d-arrow { transform: translateX(4px); }
+
+@media (max-width: 760px) {
+  .sky3d.is-on { opacity: 0.6; }
+}
+@media (max-width: 420px) {
+  .nav__3d { padding: 0 10px 0 9px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky3d { display: none; }
+}
