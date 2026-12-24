@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About · Riya Kumari</title>
   <meta name="description" content="About Riya Kumari, an AI/ML engineer working across machine learning, IoT and edge AI, sensor fusion and signal processing." />
   <meta name="author" content="Riya Kumari" />
-  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="theme-color" content="#f8fafc" />
   <!-- Site address: if the repo is renamed, update these URLs -->
   <link rel="canonical" href="https://riya-kumari023.github.io/Riya_kumari_Portfolio/about.html" />
   <meta property="og:type" content="website" />
@@ -36,7 +36,7 @@
       } catch (e) {}
       try {
         var t = localStorage.getItem('rk-theme');
-        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (t !== 'dark') t = 'light'; // light by default; dark only if the visitor chose it
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
