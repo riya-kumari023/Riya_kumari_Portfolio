@@ -1008,6 +1008,9 @@ svg.i-fill { fill: currentColor; stroke: none; }
   gap: 8px;
 }
 .metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* values line up even when a label wraps */
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
@@ -1104,6 +1107,33 @@ svg.i-fill { fill: currentColor; stroke: none; }
   height: 1.5px;
   background: var(--accent-2);
 }
+
+/* A card split into main text and results. A lone card spans the full width with the
+   two parts side by side; next to other cards the parts simply stack. */
+.project__main,
+.project__side { display: flex; flex-direction: column; min-width: 0; }
+.project__side { margin-top: 18px; }
+.project__main p { flex: none; }
+.project > .project__side .project__note { margin-top: 0; }
+.projects > .project:only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: 44px;
+  align-items: start;
+  padding: 32px;
+}
+.projects > .project:only-child .project__side { margin-top: 0; }
+.projects > .project:only-child .project__main p { margin-bottom: 22px; }
+
+/* "Next:" line under the grid: what is being built, without empty cards */
+.projects__next {
+  margin-top: 22px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+  text-align: center;
+}
+.projects__next span { color: var(--accent-ink); font-weight: 600; }
 
 .projects__empty { margin-top: 20px; color: var(--text-3); }
 
@@ -2216,4 +2246,10 @@ html.modal-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sky3d { display: none; }
+}
+
+/* lone project card: back to one column on tablets and phones */
+@media (max-width: 860px) {
+  .projects > .project:only-child { grid-template-columns: minmax(0, 1fr); padding: 26px; }
+  .projects > .project:only-child .project__side { margin-top: 18px; }
 }

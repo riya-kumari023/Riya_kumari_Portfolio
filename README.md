@@ -76,7 +76,10 @@ the whole card. To update the resume, replace
 
 ### Adding a personal project
 
-`projects.html` shows a "coming soon" panel. To add projects, delete the
-`projects-soon` block and copy the commented `<article>` template inside `#projectGrid`
-(it has slots for a live demo and a code link). Company work lives under each job in
-`experience.html`.
+`projects.html` lists personal projects in `#projectGrid`, with a short "Next:" line under
+the grid for work that is not public yet (no empty cards). Add a project only once its code
+is on GitHub and its README has a results table: copy the commented `<article>` template at
+the end of `#projectGrid` (it has slots for a live demo and a code link) and take the project
+off the "Next:" line. 4 to 5 cards are enough; mark the strongest two `project--featured`.
+A lone card spans the full width, with its main text on the left and results on the right.
+Company work lives under each job in `experience.html`.
