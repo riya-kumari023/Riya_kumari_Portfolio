@@ -25,6 +25,13 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
 - Contact form: sends through Web3Forms when an access key is set on the form (`data-access-key`), otherwise opens the visitor's email app
 - Link-preview image (`assets/og-image.jpg`), self-hosted fonts (`fonts/`, SIL OFL), short intro loader, cursor glow, tech-stack marquee
 - Responsive down to small phones; keyboard and screen-reader friendly
+- **3D preview (`world.html`, not linked yet):** a night-time sensor island built with three.js.
+  Each glowing crystal station is a project; a drone flies to the one you pick and a panel
+  opens with its details. Skills orbit as floating names and storm clouds throw lightning.
+  Drag to look around, scroll or pinch to zoom, ← → to move between projects, Esc to go back.
+  Project details are read from `experience.html`, so there is only one place to edit them.
+  Quality drops on its own on slow devices; with reduced motion or no WebGL it shows a short
+  card that links to the classic site
 
 ## Structure
 
@@ -35,6 +42,9 @@ projects.html, education.html, contact.html
 css/style.css               all styles (theme tokens at the top)
 css/fonts.css               self-hosted font faces
 js/main.js                  scroll effects, nav pill, pop-up, interactions and canvas animation
+world.html, css/world.css,
+js/world.js                 3D island preview (reads its projects from experience.html)
+vendor/three/               three.js r188 (MIT), bundled and minified; see vendor/three/README.txt
 assets/favicon.svg          tab icon
 assets/Riya_Kumari_Resume.pdf
 ```

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Riya Kumari · Explore in 3D</title>
+  <meta name="description" content="Explore Riya Kumari's work as a 3D sensor island: each glowing station is a project in AI/ML, IoT, sensor fusion and signal processing." />
+  <meta name="author" content="Riya Kumari" />
+  <!-- Preview page: kept out of search results until it is approved and linked -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#070b1a" />
+  <link rel="canonical" href="https://riya-kumari023.github.io/Riya_kumari_Portfolio/world.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Riya Kumari" />
+  <meta property="og:url" content="https://riya-kumari023.github.io/Riya_kumari_Portfolio/world.html" />
+  <meta property="og:title" content="Riya Kumari · Explore in 3D" />
+  <meta property="og:description" content="Explore Riya Kumari's work as a 3D sensor island: each glowing station is a project." />
+  <meta property="og:image" content="https://riya-kumari023.github.io/Riya_kumari_Portfolio/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preload" href="fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/world.css" />
+
+  <!-- three.js is stored in this repo (vendor/three), nothing loads from another site -->
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <link rel="modulepreload" href="vendor/three/three.module.min.js" />
+</head>
+<body class="world">
+  <a class="skip-link" href="#dock">Skip to the project list</a>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="intro-shade" id="introShade" aria-hidden="true"></div>
+  <div class="labels is-hidden" id="labels"></div>
+
+  <header class="hud-top">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      <span>Riya Kumari</span>
+    </a>
+    <nav class="hud-links" aria-label="Site">
+      <a href="about.html">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="contact.html">Contact</a>
+      <a class="hud-classic" href="./">Classic site <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="intro" aria-labelledby="introTitle">
+      <p class="status-pill"><span class="status-pill__dot"></span>AI/ML System Engineer @ Dhruva Technologies</p>
+      <h1 id="introTitle">Riya <span class="hl">Kumari</span></h1>
+      <p class="intro__text">
+        I build intelligent systems end to end, from field sensors and edge devices, through MQTT
+        telemetry and backend services, to the machine-learning models that turn raw signals into decisions.
+      </p>
+      <div class="intro__cta">
+        <button class="btn btn--primary" id="startBtn" type="button" disabled>
+          <span id="startLabel">Building the island…</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a class="btn btn--ghost" href="./">Prefer reading? Classic site</a>
+      </div>
+      <p class="intro__hint mono">A night-time sensor island · each glowing crystal is a project</p>
+    </section>
+
+    <aside class="panel" id="panel" aria-label="Project details" hidden>
+      <div class="panel__bar">
+        <p class="panel__org mono" id="panelOrg"></p>
+        <div class="panel__actions">
+          <button class="panel__btn" id="panelPrev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="panel__btn" id="panelNext" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="panel__btn" id="panelClose" type="button" aria-label="Close and see the whole island"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+      </div>
+      <div class="panel__body" id="panelBody"></div>
+    </aside>
+
+    <nav class="dock" id="dock" aria-label="Projects" hidden></nav>
+  </main>
+
+  <p class="hint mono" id="hint" hidden>Drag to look around · scroll or pinch to zoom · ← → to move between projects</p>
+
+  <div class="fallback" id="fallback" hidden>
+    <div class="fallback__card">
+      <p class="status-pill"><span class="status-pill__dot"></span>3D view</p>
+      <h1>The 3D island is resting</h1>
+      <p id="fallbackMsg">This device can't show the 3D view right now.</p>
+      <div class="intro__cta">
+        <a class="btn btn--primary" href="./">Open the portfolio</a>
+        <a class="btn btn--ghost" href="experience.html">See my work</a>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="fallback">
+      <div class="fallback__card">
+        <h1>The 3D island needs JavaScript</h1>
+        <p><a href="./">Open the classic portfolio</a></p>
+      </div>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/world.js"></script>
+</body>
+</html>
