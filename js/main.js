@@ -141,7 +141,7 @@
     var vh = window.innerHeight;
     var max = document.documentElement.scrollHeight - vh;
     if (nav) nav.classList.toggle('is-scrolled', y > 10);
-    if (toTopBtn) toTopBtn.classList.toggle('is-shown', y > 700);
+    if (toTopBtn) toTopBtn.classList.toggle('is-shown', y > 300);
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
     updateJourney(vh);
     ticking = false;
@@ -632,6 +632,17 @@
     $('.modal__close', modal).addEventListener('click', function () { modal.close(); });
     modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
     modal.addEventListener('close', function () { root.classList.remove('modal-open'); });
+  }
+
+  /* ---------- Footer: local time in New Delhi ---------- */
+  var timeEl = $('#localTime');
+  if (timeEl && window.Intl && Intl.DateTimeFormat) {
+    try {
+      var clockFmt = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+      var clockTick = function () { timeEl.textContent = ' · ' + clockFmt.format(new Date()).toUpperCase() + ' IST'; };
+      clockTick();
+      setInterval(clockTick, 30000);
+    } catch (e) {}
   }
 
   /* ---------- Footer year ---------- */

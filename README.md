@@ -9,7 +9,8 @@ A static site in plain HTML, CSS and JavaScript, with no build step and no frame
 - Separate pages: Home, About, Skills, Experience, Projects, Education and Contact. Moving
   between pages is a soft fade, and the gradient pill in the menu glides from the old link to
   the new one (cross-document view transitions; other browsers just load the page)
-- The top bar turns into a floating glass capsule when you scroll
+- The top bar turns into a floating glass capsule when you scroll; the footer is a fixed glass
+  bar at the bottom (links, live New Delhi time, back-to-top) and the page scrolls between them
 - Old one-page links such as `…/#contact` open the matching page
 - Section headings rise in word by word; cards fade up as they come into view; the hero
   drifts away softly as you scroll (browsers with scroll-driven animations)
